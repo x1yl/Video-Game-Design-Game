@@ -6,8 +6,7 @@ class_name Door
 func _ready() -> void:
 	$Sprite2D.modulate = door_color
 
-func set_open(is_open: bool, _color: Color = Color.WHITE) -> void:
-	print("open")
-	# Hide sprite and disable collision when open
+func set_open(is_open: bool) -> void:
+	print("Door (", door_color, ") open state: ", is_open)
 	$Sprite2D.visible = !is_open
 	$CollisionShape2D.set_deferred("disabled", is_open)
