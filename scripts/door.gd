@@ -1,12 +1,15 @@
-extends StaticBody2D
 class_name Door
+extends StaticBody2D
 
-@export var door_color: Color = Color.WHITE
+@export var door_color: Color = Color.RED
+
+@onready var collision: CollisionShape2D = $CollisionShape2D
+@onready var visual: CanvasItem = $Sprite2D # Or ColorRect
 
 func _ready() -> void:
-	$Sprite2D.modulate = door_color
+	modulate = door_color
 
-func set_open(is_open: bool) -> void:
-	print("Door (", door_color, ") open state: ", is_open)
-	$Sprite2D.visible = !is_open
-	$CollisionShape2D.set_deferred("disabled", is_open)
+func set_open(open: bool) -> void:
+	# Disable collision and fade out when open
+	collision.set_deferred("disabled", open)
+	visual.modulate.a = 0.25 if open else 1.0

@@ -1,38 +1,40 @@
-extends Area2D
+@tool
 class_name Lever
+extends Area2D
 
-signal toggled(is_open: bool, lever_color: Color)
+signal toggled(is_open: bool)
 
-@export var lever_color: Color = Color.WHITE:
+@export var lever_color: Color = Color.RED
+@export var connected_doors: Array[Door] = []:
 	set(value):
-		lever_color = value
-		if is_node_ready():
-			pass
+		connected_doors = value
+		queue_redraw()
 
-var can_interact: bool = false
-var is_activated: bool = false
+var is_open: bool = false
 
 func _ready() -> void:
-	pass
-
-func _unhandled_input(event: InputEvent) -> void:
-	if can_interact and event.is_action_pressed("interact"):
-		interact()
-
-func _on_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		print("entering")
-		can_interact = true
-
-func _on_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		print("exit")
-		can_interact = false
+	if Engine.is_editor_hint():
+		return
+	reset_lever()
+	for door in connected_doors:
+		if door != null:
+			toggled.connect(door.set_open)
 
 func interact() -> void:
-	if !is_activated:
-		$AnimatedSprite2D.play()
-	else:
-		$AnimatedSprite2D.play_backwards()
-	is_activated = !is_activated
-	toggled.emit(is_activated)
+	is_open = !is_open
+	toggled.emit(is_open)
+
+func reset_lever() -> void:
+	is_open = false
+	toggled.emit(false)
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		queue_redraw()
+
+func _draw() -> void:
+	if not Engine.is_editor_hint():
+		return
+	for door in connected_doors:
+		if door != null:
+			draw_line(Vector2.ZERO, to_local(door.global_position), lever_color, 2.0)

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dap6roscerrce"]
 
+[ext_resource type="Script" uid="uid://ccjsjful8262t" path="res://scenes/level.gd" id="1_2r41h"]
 [ext_resource type="PackedScene" uid="uid://cj2tgpgdvqr5s" path="res://scenes/player.tscn" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://n5bywjb81dow" path="res://scenes/lever.tscn" id="2_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_w8frs"]
@@ -279,14 +280,36 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/3 = SubResource("TileSetAtlasSource_mx8sn")
 
-[node name="Level" type="Node2D" unique_id=1184696225]
+[node name="Level" type="Node2D" unique_id=1184696225 node_paths=PackedStringArray("interactables_parent")]
+script = ExtResource("1_2r41h")
+interactables_parent = NodePath("Interactables")
 
 [node name="Player" parent="." unique_id=727619982 instance=ExtResource("1_w7c3h")]
 position = Vector2(64, 104)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=634586002]
+[node name="TileMaps" type="Node2D" parent="." unique_id=1171192904]
+
+[node name="Terrain" type="TileMapLayer" parent="TileMaps" unique_id=634586002]
 tile_map_data = PackedByteArray("AAAAAAkAAwAFAAUAAAABAAkAAwAFAAUAAAACAAkAAwAFAAUAAAADAAkAAwAFAAUAAAAEAAkAAwAFAAUAAAAFAAkAAwAFAAUAAAAGAAkAAwAFAAUAAAAHAAkAAwAFAAUAAAAIAAkAAwAFAAUAAAAJAAkAAwAFAAUAAAAKAAkAAwAFAAUAAAALAAkAAwAFAAUAAAAMAAkAAwAFAAUAAAANAAkAAwAFAAUAAAAOAAkAAwAFAAUAAAAPAAkAAwAFAAUAAAAQAAkAAwAFAAUAAAARAAkAAwAFAAUAAAA=")
 tile_set = SubResource("TileSet_4rq0c")
 script = ExtResource("4_mx8sn")
 lever_scene = ExtResource("2_mx8sn")
 door_scene = ExtResource("5_ppgk2")
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1630434261]
+
+[node name="Connections" type="Node2D" parent="Interactables" unique_id=689993608]
+
+[node name="LeverRed" parent="Interactables/Connections" unique_id=1196810838 instance=ExtResource("2_mx8sn")]
+
+[node name="DoorRed1" parent="Interactables/Connections" unique_id=1854463387 instance=ExtResource("5_ppgk2")]
+
+[node name="DoorRed2" parent="Interactables/Connections" unique_id=176648692 instance=ExtResource("5_ppgk2")]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=955310502]
+
+[node name="Player1Spawn" type="Marker2D" parent="SpawnPoints" unique_id=1075668345]
+position = Vector2(32, 552)
+
+[node name="Player2Spawn" type="Marker2D" parent="SpawnPoints" unique_id=352955626]
+position = Vector2(1056, 544)
