@@ -6,20 +6,34 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4rq0c"]
 size = Vector2(64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ncfea"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8di2w"]
 atlas = ExtResource("1_yk2u2")
-region = Rect2(576, 704, 64, 64)
+region = Rect2(704, 704, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qxmkn"]
 atlas = ExtResource("1_yk2u2")
 region = Rect2(640, 704, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8di2w"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncfea"]
 atlas = ExtResource("1_yk2u2")
-region = Rect2(704, 704, 64, 64)
+region = Rect2(576, 704, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ufcu1"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8di2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxmkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncfea")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ncfea")
@@ -31,7 +45,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_8di2w")
 }],
 "loop": 0,
-"name": &"default",
+"name": &"open",
 "speed": 5.0
 }]
 
@@ -44,6 +58,7 @@ shape = SubResource("RectangleShape2D_4rq0c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192248152]
 sprite_frames = SubResource("SpriteFrames_ufcu1")
+animation = &"closed"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -25,11 +25,12 @@ func start_round() -> void:
 
 func reset_doors_and_levers() -> void:
 	# Finds every Lever inside Interactables (even inside Zone subfolders) and resets it
-	for node in interactables_parent.find_children("*", "lever", true, false):
+	for node in interactables_parent.find_children("*", "Lever", true, false):
 		node.reset_lever()
 
 func spawn_players() -> void:
 	for child in players_container.get_children():
+		players_container.remove_child(child)
 		child.queue_free()
 
 	var p1 = player_scene.instantiate()

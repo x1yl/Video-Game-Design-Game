@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cj2tgpgdvqr5s" path="res://scenes/player.tscn" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://n5bywjb81dow" path="res://scenes/lever.tscn" id="2_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_w8frs"]
-[ext_resource type="Script" uid="uid://7ejajuk4fsx4" path="res://scripts/tile_map_layer.gd" id="4_mx8sn"]
 [ext_resource type="PackedScene" uid="uid://h4l636xpcc1h" path="res://scenes/door.tscn" id="5_ppgk2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mx8sn"]
@@ -280,31 +279,35 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/3 = SubResource("TileSetAtlasSource_mx8sn")
 
-[node name="Level" type="Node2D" unique_id=1184696225 node_paths=PackedStringArray("interactables_parent")]
+[node name="Level" type="Node2D" unique_id=1184696225 node_paths=PackedStringArray("player1_spawn", "player2_spawn", "players_container", "resource_spawns_parent", "active_resources_container", "interactables_parent")]
 script = ExtResource("1_2r41h")
+player_scene = ExtResource("1_w7c3h")
+player1_spawn = NodePath("SpawnPoints/Player1Spawn")
+player2_spawn = NodePath("SpawnPoints/Player2Spawn")
+players_container = NodePath("Entities/Players")
+resource_spawns_parent = NodePath("SpawnPoints/ResourceSpawns")
+active_resources_container = NodePath("Entities/Resources")
 interactables_parent = NodePath("Interactables")
-
-[node name="Player" parent="." unique_id=727619982 instance=ExtResource("1_w7c3h")]
-position = Vector2(64, 104)
 
 [node name="TileMaps" type="Node2D" parent="." unique_id=1171192904]
 
 [node name="Terrain" type="TileMapLayer" parent="TileMaps" unique_id=634586002]
 tile_map_data = PackedByteArray("AAAAAAkAAwAFAAUAAAABAAkAAwAFAAUAAAACAAkAAwAFAAUAAAADAAkAAwAFAAUAAAAEAAkAAwAFAAUAAAAFAAkAAwAFAAUAAAAGAAkAAwAFAAUAAAAHAAkAAwAFAAUAAAAIAAkAAwAFAAUAAAAJAAkAAwAFAAUAAAAKAAkAAwAFAAUAAAALAAkAAwAFAAUAAAAMAAkAAwAFAAUAAAANAAkAAwAFAAUAAAAOAAkAAwAFAAUAAAAPAAkAAwAFAAUAAAAQAAkAAwAFAAUAAAARAAkAAwAFAAUAAAA=")
 tile_set = SubResource("TileSet_4rq0c")
-script = ExtResource("4_mx8sn")
-lever_scene = ExtResource("2_mx8sn")
-door_scene = ExtResource("5_ppgk2")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1630434261]
 
 [node name="Connections" type="Node2D" parent="Interactables" unique_id=689993608]
 
-[node name="LeverRed" parent="Interactables/Connections" unique_id=1196810838 instance=ExtResource("2_mx8sn")]
+[node name="LeverRed" parent="Interactables/Connections" unique_id=1196810838 node_paths=PackedStringArray("connected_doors") instance=ExtResource("2_mx8sn")]
+position = Vector2(152, 560)
+connected_doors = [NodePath("../DoorRed1"), NodePath("../DoorRed2")]
 
 [node name="DoorRed1" parent="Interactables/Connections" unique_id=1854463387 instance=ExtResource("5_ppgk2")]
+position = Vector2(288, 544)
 
 [node name="DoorRed2" parent="Interactables/Connections" unique_id=176648692 instance=ExtResource("5_ppgk2")]
+position = Vector2(456, 544)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=955310502]
 
@@ -313,3 +316,20 @@ position = Vector2(32, 552)
 
 [node name="Player2Spawn" type="Marker2D" parent="SpawnPoints" unique_id=352955626]
 position = Vector2(1056, 544)
+
+[node name="ResourceSpawns" type="Node2D" parent="SpawnPoints" unique_id=16993292]
+
+[node name="Spot1" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=451013690]
+position = Vector2(680, 520)
+
+[node name="Spot2" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=2030776758]
+position = Vector2(328, 544)
+
+[node name="Spot3" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=1146156190]
+position = Vector2(496, 528)
+
+[node name="Entities" type="Node2D" parent="." unique_id=577118420]
+
+[node name="Players" type="Node2D" parent="Entities" unique_id=752896827]
+
+[node name="Resources" type="Node2D" parent="Entities" unique_id=1473392310]
