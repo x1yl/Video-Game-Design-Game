@@ -300,7 +300,7 @@ tile_set = SubResource("TileSet_4rq0c")
 [node name="Connections" type="Node2D" parent="Interactables" unique_id=689993608]
 
 [node name="LeverRed" parent="Interactables/Connections" unique_id=1196810838 node_paths=PackedStringArray("connected_doors") instance=ExtResource("2_mx8sn")]
-position = Vector2(152, 560)
+position = Vector2(160, 544)
 connected_doors = [NodePath("../DoorRed1"), NodePath("../DoorRed2")]
 
 [node name="DoorRed1" parent="Interactables/Connections" unique_id=1854463387 instance=ExtResource("5_ppgk2")]
