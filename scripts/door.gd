@@ -4,7 +4,7 @@ extends StaticBody2D
 @export var door_color: Color = Color.RED
 
 @onready var collision: CollisionShape2D = $CollisionShape2D
-@onready var visual: CanvasItem = $Sprite2D # Or ColorRect
+@onready var visual: CanvasItem = $Sprite2D
 
 func _ready() -> void:
 	modulate = door_color

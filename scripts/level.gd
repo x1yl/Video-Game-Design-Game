@@ -24,7 +24,6 @@ func start_round() -> void:
 	spawn_random_resources()
 
 func reset_doors_and_levers() -> void:
-	# Finds every Lever inside Interactables (even inside Zone subfolders) and resets it
 	for node in interactables_parent.find_children("*", "Lever", true, false):
 		node.reset_lever()
 

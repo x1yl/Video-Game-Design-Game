@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dap6roscerrce"]
 
-[ext_resource type="Script" uid="uid://ccjsjful8262t" path="res://scenes/level.gd" id="1_2r41h"]
+[ext_resource type="Script" uid="uid://ccjsjful8262t" path="res://scripts/level.gd" id="1_2r41h"]
 [ext_resource type="PackedScene" uid="uid://cj2tgpgdvqr5s" path="res://scenes/player.tscn" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://n5bywjb81dow" path="res://scenes/lever.tscn" id="2_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_w8frs"]
