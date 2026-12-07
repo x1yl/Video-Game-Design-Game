@@ -62,30 +62,3 @@ func spawn_random_resources() -> void:
 		var item = scene.instantiate()
 		item.global_position = spots[i].global_position
 		active_resources_container.add_child(item)
-		
-		
-		
-		
-		#TagArena (Node2D)  <-- Attach game_manager.gd here
- #├── TileMaps (Node2D)
- #│    ├── Background (TileMapLayer)
- #│    └── Terrain (TileMapLayer)
- #├── Interactables (Node2D)
- #│    ├── Zone_West (Node2D)
- #│    │    ├── Lever_Red (Lever)
- #│    │    ├── Door_Red1 (Door)
- #│    │    └── Door_Red2 (Door)
- #│    └── Zone_East (Node2D)
- #│         ├── Lever_Blue (Lever)
- #│         └── Door_Blue1 (Door)
- #├── SpawnPoints (Node2D)
- #│    ├── Player1Spawn (Marker2D)
- #│    ├── Player2Spawn (Marker2D)
- #│    └── ResourceSpawns (Node2D)
- #│         ├── Spot_1 (Marker2D)
- #│         ├── Spot_2 (Marker2D)
- #│         ├── Spot_3 (Marker2D)
- #│         └── Spot_4 (Marker2D)
- #└── DynamicEntities (Node2D)
-	  #├── Players (Node2D)
-	  #└── ActiveResources (Node2D)
