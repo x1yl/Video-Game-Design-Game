@@ -16,6 +16,7 @@ func _ready() -> void:
 	reset_lever()
 	for door in connected_doors:
 		if door != null:
+			door.modulate = lever_color
 			toggled.connect(door.set_open)
 
 func _process(_delta: float) -> void:

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cj2tgpgdvqr5s" path="res://scenes/player.tscn" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://n5bywjb81dow" path="res://scenes/lever.tscn" id="2_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_w8frs"]
+[ext_resource type="PackedScene" uid="uid://2pkyglbldp5j" path="res://scripts/gem.tscn" id="3_2r41h"]
 [ext_resource type="PackedScene" uid="uid://h4l636xpcc1h" path="res://scenes/door.tscn" id="5_ppgk2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mx8sn"]
@@ -279,12 +280,16 @@ tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/3 = SubResource("TileSetAtlasSource_mx8sn")
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4rq0c"]
+distance = -120.0
+
 [node name="Level" type="Node2D" unique_id=1184696225 node_paths=PackedStringArray("player1_spawn", "player2_spawn", "players_container", "resource_spawns_parent", "active_resources_container", "interactables_parent")]
 script = ExtResource("1_2r41h")
 player_scene = ExtResource("1_w7c3h")
 player1_spawn = NodePath("SpawnPoints/Player1Spawn")
 player2_spawn = NodePath("SpawnPoints/Player2Spawn")
 players_container = NodePath("Entities/Players")
+resource_scenes = Array[PackedScene]([ExtResource("3_2r41h")])
 resource_spawns_parent = NodePath("SpawnPoints/ResourceSpawns")
 active_resources_container = NodePath("Entities/Resources")
 interactables_parent = NodePath("Interactables")
@@ -308,6 +313,14 @@ position = Vector2(288, 544)
 
 [node name="DoorRed2" parent="Interactables/Connections" unique_id=176648692 instance=ExtResource("5_ppgk2")]
 position = Vector2(456, 544)
+
+[node name="LeverGreen" parent="Interactables/Connections" unique_id=380331348 node_paths=PackedStringArray("connected_doors") instance=ExtResource("2_mx8sn")]
+position = Vector2(968, 544)
+lever_color = Color(0, 0.7862969, 0.32292205, 1)
+connected_doors = [NodePath("../DoorGreen1")]
+
+[node name="DoorGreen1" parent="Interactables/Connections" unique_id=1592535911 instance=ExtResource("5_ppgk2")]
+position = Vector2(840, 544)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=955310502]
 
@@ -333,3 +346,19 @@ position = Vector2(496, 528)
 [node name="Players" type="Node2D" parent="Entities" unique_id=752896827]
 
 [node name="Resources" type="Node2D" parent="Entities" unique_id=1473392310]
+
+[node name="Border" type="Node2D" parent="." unique_id=1194141312]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Border" unique_id=598799077]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D" unique_id=1173360896]
+position = Vector2(120, 328)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_4rq0c")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Border" unique_id=2074443691]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D2" unique_id=669037301]
+position = Vector2(1032, 296)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_4rq0c")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2pkyglbldp5j"]
+
+[ext_resource type="Script" uid="uid://d4ou4vgm0noe" path="res://gem.gd" id="1_f5xvk"]
+[ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_0ades"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4rq0c"]
+size = Vector2(24, 23)
+
+[node name="Gem" type="Area2D" unique_id=1510830108]
+script = ExtResource("1_f5xvk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2080642807]
+texture = ExtResource("2_0ades")
+hframes = 22
+vframes = 12
+frame = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448920391]
+shape = SubResource("RectangleShape2D_4rq0c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
