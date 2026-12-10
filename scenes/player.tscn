@@ -6,6 +6,22 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4rq0c"]
 size = Vector2(24, 24)
 
+[sub_resource type="Gradient" id="Gradient_g2els"]
+colors = PackedColorArray(0.13333334, 0.13333334, 0.13333334, 1, 0.13333334, 0.13333334, 0.13333334, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qhqgy"]
+gradient = SubResource("Gradient_g2els")
+width = 50
+height = 8
+
+[sub_resource type="Gradient" id="Gradient_qhqgy"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dqkch"]
+gradient = SubResource("Gradient_qhqgy")
+width = 50
+height = 8
+
 [node name="Player" type="CharacterBody2D" unique_id=727619982]
 script = ExtResource("1_g2els")
 
@@ -15,3 +31,13 @@ texture = ExtResource("1_3vyb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825856739]
 shape = SubResource("RectangleShape2D_4rq0c")
+
+[node name="MeterBar" type="TextureProgressBar" parent="." unique_id=2020498600]
+offset_left = -24.0
+offset_top = -32.0
+offset_right = 26.0
+offset_bottom = -24.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_under = SubResource("GradientTexture2D_qhqgy")
+texture_progress = SubResource("GradientTexture2D_dqkch")

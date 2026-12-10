@@ -15,10 +15,13 @@ extends Node2D
 @export_group("Interactables")
 @export var interactables_parent: Node2D
 
+var round_restarting: bool = false
+
 func _ready() -> void:
 	start_round()
 
 func start_round() -> void:
+	round_restarting = false
 	reset_doors_and_levers()
 	spawn_players()
 	spawn_random_resources()
@@ -35,12 +38,21 @@ func spawn_players() -> void:
 	var p1 = player_scene.instantiate()
 	p1.global_position = player1_spawn.global_position
 	p1.name = "Player1"
+	p1.player_exploded.connect(_on_player_exploded)
 	players_container.add_child(p1)
 
 	var p2 = player_scene.instantiate()
 	p2.global_position = player2_spawn.global_position
 	p2.name = "Player2"
+	p2.player_exploded.connect(_on_player_exploded)
 	players_container.add_child(p2)
+
+func _on_player_exploded() -> void:
+	if round_restarting:
+		return
+	round_restarting = true
+	await get_tree().create_timer(1.0).timeout
+	start_round()
 
 func spawn_random_resources() -> void:
 	for child in active_resources_container.get_children():
