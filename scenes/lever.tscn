@@ -51,6 +51,7 @@ animations = [{
 
 [node name="Lever" type="Area2D" unique_id=1196810838]
 collision_layer = 2
+collision_mask = 4
 script = ExtResource("1_fttkb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1127952639]

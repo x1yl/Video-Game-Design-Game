@@ -9,15 +9,14 @@ signal toggled(is_open: bool)
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var is_open: bool = false
-var players_in_range: Array[CharacterBody2D] = []
+var players_in_range: Array[TagPlayer] = []
 
 func _ready() -> void:
 	anim.modulate = lever_color
 	reset_lever()
 	for door in connected_doors:
-		if door != null:
-			door.modulate = lever_color
-			toggled.connect(door.set_open)
+		door.modulate = lever_color
+		toggled.connect(door.set_open)
 
 func _process(_delta: float) -> void:
 	for player in players_in_range:
@@ -44,10 +43,7 @@ func _update_visuals() -> void:
 		anim.play("closed")
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D and "prefix" in body:
-		if not players_in_range.has(body):
-			players_in_range.append(body)
+	players_in_range.append(body as TagPlayer)
 
 func _on_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		players_in_range.erase(body)
+	players_in_range.erase(body as TagPlayer)

@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cj2tgpgdvqr5s" path="res://scenes/player.tscn" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://n5bywjb81dow" path="res://scenes/lever.tscn" id="2_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_w8frs"]
-[ext_resource type="PackedScene" uid="uid://2pkyglbldp5j" path="res://scripts/gem.tscn" id="3_2r41h"]
+[ext_resource type="PackedScene" uid="uid://2pkyglbldp5j" path="res://scenes/gem.tscn" id="3_2r41h"]
 [ext_resource type="PackedScene" uid="uid://h4l636xpcc1h" path="res://scenes/door.tscn" id="5_ppgk2"]
+[ext_resource type="PackedScene" path="res://scenes/escape_point.tscn" id="6_esc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mx8sn"]
 texture = ExtResource("2_w8frs")
@@ -283,16 +284,17 @@ sources/3 = SubResource("TileSetAtlasSource_mx8sn")
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4rq0c"]
 distance = -120.0
 
-[node name="Level" type="Node2D" unique_id=1184696225 node_paths=PackedStringArray("player1_spawn", "player2_spawn", "players_container", "resource_spawns_parent", "active_resources_container", "interactables_parent")]
+[node name="Level" type="Node2D" unique_id=1184696225 node_paths=PackedStringArray("runner_spawn", "tagger_spawn", "players_container", "resource_spawns_parent", "active_resources_container", "interactables_parent", "escape_point")]
 script = ExtResource("1_2r41h")
 player_scene = ExtResource("1_w7c3h")
-player1_spawn = NodePath("SpawnPoints/Player1Spawn")
-player2_spawn = NodePath("SpawnPoints/Player2Spawn")
+runner_spawn = NodePath("SpawnPoints/RunnerSpawn")
+tagger_spawn = NodePath("SpawnPoints/TaggerSpawn")
 players_container = NodePath("Entities/Players")
 resource_scenes = Array[PackedScene]([ExtResource("3_2r41h")])
 resource_spawns_parent = NodePath("SpawnPoints/ResourceSpawns")
 active_resources_container = NodePath("Entities/Resources")
 interactables_parent = NodePath("Interactables")
+escape_point = NodePath("Entities/EscapePoint")
 
 [node name="TileMaps" type="Node2D" parent="." unique_id=1171192904]
 
@@ -324,28 +326,40 @@ position = Vector2(840, 544)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=955310502]
 
-[node name="Player1Spawn" type="Marker2D" parent="SpawnPoints" unique_id=1075668345]
+[node name="RunnerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=1075668345]
 position = Vector2(32, 552)
 
-[node name="Player2Spawn" type="Marker2D" parent="SpawnPoints" unique_id=352955626]
-position = Vector2(1056, 544)
+[node name="TaggerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=352955626]
+position = Vector2(1056, 552)
 
 [node name="ResourceSpawns" type="Node2D" parent="SpawnPoints" unique_id=16993292]
 
 [node name="Spot1" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=451013690]
-position = Vector2(680, 520)
+position = Vector2(200, 552)
 
 [node name="Spot2" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=2030776758]
-position = Vector2(328, 544)
+position = Vector2(328, 552)
 
 [node name="Spot3" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=1146156190]
-position = Vector2(496, 528)
+position = Vector2(496, 552)
+
+[node name="Spot4" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=626959085]
+position = Vector2(584, 552)
+
+[node name="Spot5" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=763357270]
+position = Vector2(720, 552)
+
+[node name="Spot6" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=847453071]
+position = Vector2(780, 552)
 
 [node name="Entities" type="Node2D" parent="." unique_id=577118420]
 
 [node name="Players" type="Node2D" parent="Entities" unique_id=752896827]
 
 [node name="Resources" type="Node2D" parent="Entities" unique_id=1473392310]
+
+[node name="EscapePoint" parent="Entities" unique_id=924287346 instance=ExtResource("6_esc")]
+position = Vector2(680, 544)
 
 [node name="Border" type="Node2D" parent="." unique_id=1194141312]
 

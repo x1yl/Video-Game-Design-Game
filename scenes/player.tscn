@@ -23,6 +23,8 @@ width = 50
 height = 8
 
 [node name="Player" type="CharacterBody2D" unique_id=727619982]
+collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1116651452]
@@ -41,3 +43,29 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture_under = SubResource("GradientTexture2D_qhqgy")
 texture_progress = SubResource("GradientTexture2D_dqkch")
+
+[node name="TagLabel" type="Label" parent="."]
+offset_left = -44.0
+offset_top = -64.0
+offset_right = 44.0
+offset_bottom = -38.0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+
+[node name="UltLabel" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -84.0
+offset_right = 56.0
+offset_bottom = -66.0
+theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
