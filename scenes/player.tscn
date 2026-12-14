@@ -44,7 +44,8 @@ size_flags_vertical = 4
 texture_under = SubResource("GradientTexture2D_qhqgy")
 texture_progress = SubResource("GradientTexture2D_dqkch")
 
-[node name="TagLabel" type="Label" parent="."]
+[node name="TagLabel" type="Label" parent="." unique_id=1758770753]
+visible = false
 offset_left = -44.0
 offset_top = -64.0
 offset_right = 44.0
@@ -55,9 +56,9 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
-visible = false
 
-[node name="UltLabel" type="Label" parent="."]
+[node name="UltLabel" type="Label" parent="." unique_id=972935190]
+visible = false
 offset_left = -56.0
 offset_top = -84.0
 offset_right = 56.0
@@ -68,4 +69,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
-visible = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=1311968494]
+update_rotation = false
+update_scale = false
