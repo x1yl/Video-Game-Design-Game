@@ -34,8 +34,6 @@ render_target_update_mode = 4
 [node name="Level" parent="VBoxContainer/SubViewportContainer/SubViewport" unique_id=1184696225 instance=ExtResource("2_sugp2")]
 
 [node name="Camera2D" type="Camera2D" parent="VBoxContainer/SubViewportContainer/SubViewport" unique_id=198475079]
-drag_vertical_enabled = true
-drag_vertical_offset = 0.4
 
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer" unique_id=6033270]
 layout_mode = 2
@@ -48,5 +46,3 @@ size = Vector2i(1920, 538)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="VBoxContainer/SubViewportContainer2/SubViewport" unique_id=469098687]
-drag_vertical_enabled = true
-drag_vertical_offset = 0.4

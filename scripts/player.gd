@@ -15,6 +15,7 @@ var prefix: String = "p1_"
 var role: Role = Role.RUNNER
 var meter: float = 0.0
 var controls_enabled: bool = false
+var facing: float = 1.0
 var is_caught: bool = false
 var ult_active: bool = false
 var other_player = null
@@ -30,6 +31,7 @@ var hud: GameHUD
 func _ready() -> void:
 	if name == "Player2":
 		prefix = "p2_"
+		facing = -1.0
 
 	meter_bar.max_value = MAX_METER
 	meter_bar.value = meter
@@ -54,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		var direction := Input.get_axis(prefix + "left", prefix + "right")
 		var speed := SPEED * get_speed_multiplier()
 		if direction != 0.0:
+			facing = direction
 			velocity.x = direction * speed
 		else:
 			velocity.x = move_toward(velocity.x, 0.0, speed)
