@@ -28,12 +28,20 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="VBoxContainer/SubViewportContainer" unique_id=568856530]
 handle_input_locally = false
-size = Vector2i(1920, 538)
+size = Vector2i(1152, 322)
 render_target_update_mode = 4
 
 [node name="Level" parent="VBoxContainer/SubViewportContainer/SubViewport" unique_id=1184696225 instance=ExtResource("2_sugp2")]
 
 [node name="Camera2D" type="Camera2D" parent="VBoxContainer/SubViewportContainer/SubViewport" unique_id=198475079]
+limit_smoothed = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.36
+drag_top_margin = 0.36
+drag_right_margin = 0.36
+drag_bottom_margin = 0.28
 
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer" unique_id=6033270]
 layout_mode = 2
@@ -42,7 +50,15 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="VBoxContainer/SubViewportContainer2" unique_id=383766116]
 handle_input_locally = false
-size = Vector2i(1920, 538)
+size = Vector2i(1152, 322)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="VBoxContainer/SubViewportContainer2/SubViewport" unique_id=469098687]
+limit_smoothed = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.36
+drag_top_margin = 0.38
+drag_right_margin = 0.36
+drag_bottom_margin = 0.28
