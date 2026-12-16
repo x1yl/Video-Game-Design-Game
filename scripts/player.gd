@@ -4,6 +4,10 @@ extends CharacterBody2D
 enum Role { RUNNER, TAGGER }
 
 const SPEED := 300.0
+const CEILING_SPEED_MULTIPLIER := 0.45
+const CEILING_STICK_FORCE := -90000.0
+const CEILING_GRACE_TIME := 0.15
+const CLING_WINDOW_TIME := 0.15
 const JUMP_VELOCITY := -400.0
 const BASE_TAG_RANGE := 26.0
 const ULT_SPEED_MULTIPLIER := 1.6
@@ -18,9 +22,13 @@ var controls_enabled: bool = false
 var facing: float = 1.0
 var is_caught: bool = false
 var ult_active: bool = false
+var is_ceiling_stuck: bool = false
 var other_player = null
 var tagger_abilities: Dictionary = {}
 var hud: GameHUD
+
+var _ceiling_grace: float = 0.0
+var _cling_timer: float = 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var meter_bar: TextureProgressBar = $MeterBar
@@ -43,16 +51,41 @@ func _physics_process(delta: float) -> void:
 	if is_caught:
 		return
 
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	if is_on_ceiling():
+		_ceiling_grace = CEILING_GRACE_TIME
+	else:
+		_ceiling_grace -= delta
+
+	_cling_timer -= delta
 
 	if controls_enabled:
-		if Input.is_action_just_pressed(prefix + "jump") and is_on_floor():
-			velocity.y = JUMP_VELOCITY
+		if Input.is_action_just_pressed(prefix + "cling"):
+			if is_ceiling_stuck:
+				_detach_ceiling()
+			else:
+				_cling_timer = CLING_WINDOW_TIME
+
+		if _cling_timer > 0.0 and _ceiling_grace > 0.0:
+			is_ceiling_stuck = true
+			sprite.flip_v = true
+			_cling_timer = 0.0
+			_ceiling_grace = 0.0
+
+		if Input.is_action_just_pressed(prefix + "jump"):
+			if is_ceiling_stuck:
+				_detach_ceiling()
+			elif is_on_floor():
+				velocity.y = JUMP_VELOCITY
 
 		if Input.is_action_just_pressed(prefix + "ult"):
 			_try_activate_ult()
 
+	if is_ceiling_stuck:
+		velocity.y = CEILING_STICK_FORCE
+	elif not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if controls_enabled:
 		var direction := Input.get_axis(prefix + "left", prefix + "right")
 		var speed := SPEED * get_speed_multiplier()
 		if direction != 0.0:
@@ -64,6 +97,15 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * delta)
 
 	move_and_slide()
+
+	if is_ceiling_stuck and not is_on_ceiling():
+		_detach_ceiling()
+
+func _detach_ceiling() -> void:
+	is_ceiling_stuck = false
+	sprite.flip_v = false
+	_ceiling_grace = 0.0
+	_cling_timer = 0.0
 
 func is_runner() -> bool:
 	return role == Role.RUNNER
@@ -86,6 +128,7 @@ func reset_for_round(new_role: Role, spawn_position: Vector2) -> void:
 	velocity = Vector2.ZERO
 	is_caught = false
 	controls_enabled = false
+	_detach_ceiling()
 	visible = true
 	collision_shape.set_deferred("disabled", false)
 
@@ -105,6 +148,9 @@ func clear_abilities() -> void:
 
 func get_speed_multiplier() -> float:
 	var multiplier := 1.0
+
+	if is_ceiling_stuck:
+		multiplier *= CEILING_SPEED_MULTIPLIER
 
 	if role == Role.TAGGER:
 		multiplier += 0.10 * get_ability_level("swift")
@@ -154,6 +200,7 @@ func play_caught_effect() -> void:
 	is_caught = true
 	controls_enabled = false
 	velocity = Vector2.ZERO
+	_detach_ceiling()
 
 	ult_active = false
 

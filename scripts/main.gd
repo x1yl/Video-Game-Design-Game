@@ -22,7 +22,7 @@ func _ready() -> void:
 
 	for i in 2:
 		_cameras[i].limit_left = bounds.position.x
-		_cameras[i].limit_top = bounds.position.y
+		_cameras[i].limit_top = 0
 		_cameras[i].limit_right = bounds.end.x
 		_cameras[i].limit_bottom = bounds.end.y
 		_cameras[i].position = level.players[i].global_position
