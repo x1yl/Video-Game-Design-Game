@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bggtny7sv1spu" path="res://assets/using_tilesets_kenney_abstract_platformer_tile_sheet.webp" id="2_w8frs"]
 [ext_resource type="PackedScene" uid="uid://2pkyglbldp5j" path="res://scenes/gem.tscn" id="3_2r41h"]
 [ext_resource type="PackedScene" uid="uid://h4l636xpcc1h" path="res://scenes/door.tscn" id="5_ppgk2"]
-[ext_resource type="PackedScene" path="res://scenes/escape_point.tscn" id="6_esc"]
+[ext_resource type="PackedScene" uid="uid://c4mvlucdbaj2c" path="res://scenes/escape_point.tscn" id="6_esc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mx8sn"]
 texture = ExtResource("2_w8frs")
@@ -299,7 +299,7 @@ escape_point = NodePath("Entities/EscapePoint")
 [node name="TileMaps" type="Node2D" parent="." unique_id=1171192904]
 
 [node name="Terrain" type="TileMapLayer" parent="TileMaps" unique_id=634586002]
-tile_map_data = PackedByteArray("AAAAAAkAAwAFAAUAAAABAAkAAwAFAAUAAAACAAkAAwAFAAUAAAADAAkAAwAFAAUAAAAEAAkAAwAFAAUAAAAFAAkAAwAFAAUAAAAGAAkAAwAFAAUAAAAHAAkAAwAFAAUAAAAIAAkAAwAFAAUAAAAJAAkAAwAFAAUAAAAKAAkAAwAFAAUAAAALAAkAAwAFAAUAAAAMAAkAAwAFAAUAAAANAAkAAwAFAAUAAAAOAAkAAwAFAAUAAAAPAAkAAwAFAAUAAAAQAAkAAwAFAAUAAAARAAkAAwAFAAUAAAA=")
+tile_map_data = PackedByteArray("AAAAAAkAAwAFAAUAAAABAAkAAwAFAAUAAAACAAkAAwAFAAUAAAADAAkAAwAFAAUAAAAEAAkAAwAFAAUAAAAFAAkAAwAFAAUAAAAGAAkAAwAFAAUAAAAHAAkAAwAFAAUAAAAIAAkAAwAFAAUAAAAJAAkAAwAFAAUAAAAKAAkAAwAFAAUAAAALAAkAAwAFAAUAAAAMAAkAAwAFAAUAAAANAAkAAwAFAAUAAAAOAAkAAwAFAAUAAAAPAAkAAwAFAAUAAAAQAAkAAwAFAAUAAAARAAkAAwAFAAUAAAASAAkAAwAFAAUAAAATAAkAAwAFAAUAAAAUAAkAAwAFAAUAAAAVAAkAAwAFAAUAAAAWAAkAAwAFAAUAAAAXAAkAAwAFAAUAAAAYAAkAAwAFAAUAAAAZAAkAAwAFAAUAAAAaAAkAAwAFAAUAAAAbAAkAAwAFAAUAAAAcAAkAAwAFAAUAAAAdAAkAAwAFAAUAAAAeAAkAAwAFAAUAAAAfAAkAAwAFAAUAAAAgAAkAAwAFAAUAAAAhAAkAAwAFAAUAAAAiAAkAAwAFAAUAAAAjAAkAAwAFAAUAAAAkAAkAAwAFAAUAAAAlAAkAAwAFAAUAAAAmAAkAAwAFAAUAAAAnAAkAAwAFAAUAAAAoAAkAAwAFAAUAAAApAAkAAwAFAAUAAAAqAAkAAwAFAAUAAAArAAkAAwAFAAUAAAAsAAkAAwAFAAUAAAAtAAkAAwAFAAUAAAAuAAkAAwAFAAUAAAAvAAkAAwAFAAUAAAAYAAgAAwAFAAUAAAAZAAgAAwAFAAUAAAAaAAgAAwAFAAUAAAAZAAcAAwAFAAUAAAAaAAcAAwAFAAUAAAAbAAcAAwAFAAUAAAAcAAcAAwAFAAUAAAAiAAgAAwAFAAUAAAAjAAgAAwAFAAUAAAAkAAgAAwAFAAUAAAAlAAgAAwAFAAUAAAAkAAcAAwAFAAUAAAAlAAcAAwAFAAUAAAAmAAcAAwAFAAUAAAAnAAcAAwAFAAUAAAAmAAYAAwAFAAUAAAAnAAYAAwAFAAUAAAAoAAYAAwAFAAUAAAApAAYAAwAFAAUAAAArAAgAAwAFAAUAAAAqAAcAAwAFAAUAAAAqAAgAAwAFAAUAAAAdAAgAAwAFAAUAAAAUAAgAAwAFAAUAAAAVAAgAAwAFAAUAAAA=")
 tile_set = SubResource("TileSet_4rq0c")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1630434261]
@@ -330,7 +330,7 @@ position = Vector2(840, 544)
 position = Vector2(32, 552)
 
 [node name="TaggerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=352955626]
-position = Vector2(1056, 552)
+position = Vector2(3008, 552)
 
 [node name="ResourceSpawns" type="Node2D" parent="SpawnPoints" unique_id=16993292]
 
@@ -351,6 +351,21 @@ position = Vector2(720, 552)
 
 [node name="Spot6" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=847453071]
 position = Vector2(780, 552)
+
+[node name="Spot7" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=111100007]
+position = Vector2(864, 424)
+
+[node name="Spot8" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=111100008]
+position = Vector2(2400, 424)
+
+[node name="Spot9" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=111100009]
+position = Vector2(2592, 360)
+
+[node name="Spot10" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=111100010]
+position = Vector2(2272, 488)
+
+[node name="Spot11" type="Marker2D" parent="SpawnPoints/ResourceSpawns" unique_id=111100011]
+position = Vector2(2880, 552)
 
 [node name="Entities" type="Node2D" parent="." unique_id=577118420]
 
@@ -373,6 +388,6 @@ shape = SubResource("WorldBoundaryShape2D_4rq0c")
 [node name="StaticBody2D2" type="StaticBody2D" parent="Border" unique_id=2074443691]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Border/StaticBody2D2" unique_id=669037301]
-position = Vector2(1032, 296)
+position = Vector2(2952, 296)
 rotation = 4.712389
 shape = SubResource("WorldBoundaryShape2D_4rq0c")
