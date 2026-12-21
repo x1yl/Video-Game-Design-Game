@@ -1,6 +1,6 @@
 class_name TaggerAbilities
 
-const LIST := [
+const LIST = [
 	{
 		"id": "swift",
 		"name": "Swift",
@@ -21,12 +21,11 @@ const LIST := [
 	},
 ]
 
-static func describe(id: String, level: int) -> String:
-	match id:
-		"swift":
-			return "+" + str(10 * level) + "% movement speed"
-		"reach":
-			return "+" + str(12 * level) + " px tag range"
-		"closing_in":
-			return "+" + str(12 * level) + "% speed near the runner"
+static func describe(id, level):
+	if id == "swift":
+		return "+" + str(10 * level) + "% movement speed"
+	elif id == "reach":
+		return "+" + str(12 * level) + " px tag range"
+	elif id == "closing_in":
+		return "+" + str(12 * level) + "% speed near the runner"
 	return ""

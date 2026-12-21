@@ -3,16 +3,20 @@ extends Area2D
 
 signal runner_escaped
 
-var active: bool = false
+var active = false
 
-func set_active(value: bool) -> void:
+func set_active(value):
 	active = value
-	modulate = Color.WHITE if active else Color(1.0, 1.0, 1.0, 0.55)
+	if active == true:
+		modulate = Color.WHITE
+	else:
+		modulate = Color(1.0, 1.0, 1.0, 0.55)
 
-func _on_body_entered(body: Node2D) -> void:
-	if not active:
+func _on_body_entered(body):
+	if active == false:
 		return
-	var player := body as TagPlayer
+
+	var player = body
 	if player.is_runner():
 		active = false
 		runner_escaped.emit()

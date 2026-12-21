@@ -1,8 +1,5 @@
 extends Node2D
 
-enum RoundState { COUNTDOWN, ACTIVE, ROUND_OVER, ABILITY_PICK, MATCH_OVER }
-enum RoundWinner { TAGGER, RUNNER }
-
 @export_group("Player Setup")
 @export var player_scene: PackedScene
 @export var runner_spawn: Marker2D
@@ -10,16 +7,16 @@ enum RoundWinner { TAGGER, RUNNER }
 @export var players_container: Node2D
 
 @export_group("Round Setup")
-@export_range(10.0, 300.0, 5.0) var round_duration: float = 60.0
-@export_range(1.0, 5.0, 0.5) var countdown_time: float = 2.0
-@export_range(0.5, 5.0, 0.5) var result_delay: float = 2.2
-@export_range(0, 1, 1) var starting_tagger_index: int = 0
-@export_range(1, 9, 1) var wins_to_win_match: int = 3
+@export var round_duration = 60.0
+@export var countdown_time = 2.0
+@export var result_delay = 2.2
+@export var starting_tagger_index = 0
+@export var wins_to_win_match = 3
 
 @export_group("Resource Setup")
 @export var resource_scenes: Array[PackedScene] = []
-@export var max_resources: int = 5
-@export_range(1.0, 30.0, 0.5) var resource_respawn_delay: float = 4.0
+@export var max_resources = 5
+@export var resource_respawn_delay = 4.0
 @export var resource_spawns_parent: Node2D
 @export var active_resources_container: Node2D
 
@@ -29,19 +26,20 @@ enum RoundWinner { TAGGER, RUNNER }
 @export_group("Arena")
 @export var escape_point: EscapePoint
 
-var state: RoundState = RoundState.COUNTDOWN
-var round_number: int = 0
-var time_left: float = 0.0
-var countdown_left: float = 0.0
-var tagger_index: int = 0
-var pending_tagger_index: int = 0
-var players: Array[TagPlayer] = []
-var hud: GameHUD
-var _ability_ids: Array[String] = []
-var scores: Array[int] = [0, 0]
-var resource_respawn_left: float = 0.0
+# game states
+var state = "countdown"
+var round_number = 0
+var time_left = 0.0
+var countdown_left = 0.0
+var tagger_index = 0
+var pending_tagger_index = 0
+var players = []
+var hud
+var ability_ids = []
+var scores = [0, 0]
+var resource_respawn_left = 0.0
 
-func _ready() -> void:
+func _ready():
 	hud = GameHUD.new()
 	_spawn_players()
 	add_child(hud)
@@ -51,60 +49,62 @@ func _ready() -> void:
 	tagger_index = starting_tagger_index
 	_begin_round()
 
-func _process(delta: float) -> void:
-	match state:
-		RoundState.COUNTDOWN:
-			countdown_left -= delta
-			if countdown_left <= 0.0:
-				_start_round_active()
-		RoundState.ACTIVE:
-			time_left -= delta
-			hud.show_timer(time_left)
-			resource_respawn_left -= delta
-			if resource_respawn_left <= 0.0:
-				resource_respawn_left = resource_respawn_delay
-				if active_resources_container.get_child_count() < max_resources:
-					_spawn_one_resource()
-			if time_left <= 0.0:
-				_end_round(
-					RoundWinner.RUNNER,
-					"TIME UP!\nThe tagger loses.",
-					"The runner survived. You're still the tagger. Pick a new ability or upgrade."
-				)
+func _process(delta):
+	if state == "countdown":
+		countdown_left = countdown_left - delta
+		if countdown_left <= 0.0:
+			_start_round_active()
 
-func _physics_process(_delta: float) -> void:
-	if state != RoundState.ACTIVE:
+	elif state == "active":
+		time_left = time_left - delta
+		hud.show_timer(time_left)
+
+		# spawn gems
+		resource_respawn_left = resource_respawn_left - delta
+		if resource_respawn_left <= 0.0:
+			resource_respawn_left = resource_respawn_delay
+			if active_resources_container.get_child_count() < max_resources:
+				_spawn_one_resource()
+
+		# if timer runs out runner wins
+		if time_left <= 0.0:
+			_end_round("runner", "TIME UP!\nThe tagger loses.", "The runner survived. You're still the tagger. Pick a new ability or upgrade.")
+
+func _physics_process(_delta):
+	if state != "active":
 		return
 
-	var tagger := players[tagger_index]
-	var runner := players[1 - tagger_index]
+	var tagger = players[tagger_index]
+	var runner = players[1 - tagger_index]
 
-	if tagger.global_position.distance_to(runner.global_position) <= tagger.get_tag_range():
+	# check if tagger touched runner
+	var distance = tagger.global_position.distance_to(runner.global_position)
+	if distance <= tagger.get_tag_range():
 		runner.play_caught_effect()
-		_end_round(
-			RoundWinner.TAGGER,
-			"TAGGED!\n" + _player_label(1 - tagger_index) + " is the tagger now.",
-			"You were tagged. You become the tagger next round. Pick a starter ability."
-		)
+		_end_round("tagger", "TAGGED!\n" + _player_label(1 - tagger_index) + " is the tagger now.", "You were tagged. You become the tagger next round. Pick a starter ability.")
 
-func _spawn_players() -> void:
+func _spawn_players():
+	# remove old players
 	for child in players_container.get_children():
 		child.queue_free()
 	players.clear()
 
-	for i in range(2):
-		var player: TagPlayer = player_scene.instantiate()
+	# make player 1 and player 2
+	var i = 0
+	while i < 2:
+		var player = player_scene.instantiate()
 		player.name = "Player" + str(i + 1)
 		player.hud = hud
 		players_container.add_child(player)
 		players.append(player)
+		i = i + 1
 
 	players[0].other_player = players[1]
 	players[1].other_player = players[0]
 
-func _begin_round() -> void:
-	round_number += 1
-	state = RoundState.COUNTDOWN
+func _begin_round():
+	round_number = round_number + 1
+	state = "countdown"
 	countdown_left = countdown_time
 	time_left = round_duration
 	resource_respawn_left = resource_respawn_delay
@@ -112,48 +112,51 @@ func _begin_round() -> void:
 	reset_doors_and_levers()
 	spawn_random_resources()
 	escape_point.set_active(false)
-	_ability_ids.clear()
+	ability_ids.clear()
 
 	_assign_roles()
 
-func _assign_roles() -> void:
-	var runner_index := 1 - tagger_index
+func _assign_roles():
+	var runner_index = 1 - tagger_index
 	players[tagger_index].reset_for_round(TagPlayer.Role.TAGGER, tagger_spawn.global_position)
 	players[runner_index].reset_for_round(TagPlayer.Role.RUNNER, runner_spawn.global_position)
 
-func _start_round_active() -> void:
-	state = RoundState.ACTIVE
+func _start_round_active():
+	state = "active"
 	for player in players:
 		player.set_controls_enabled(true)
 	escape_point.set_active(true)
 
-func _end_round(winner: RoundWinner, banner_text: String, pick_subtitle: String) -> void:
-	state = RoundState.ROUND_OVER
+func _end_round(winner, banner_text, pick_subtitle):
+	state = "round_over"
 	escape_point.set_active(false)
+
 	for player in players:
 		player.set_controls_enabled(false)
 
-	var winner_index := tagger_index
-	if winner == RoundWinner.TAGGER:
+	var winner_index = tagger_index
+	if winner == "tagger":
 		pending_tagger_index = 1 - tagger_index
 	else:
 		winner_index = 1 - tagger_index
 		pending_tagger_index = tagger_index
 
 	hud.show_banner(banner_text)
-	scores[winner_index] += 1
+	scores[winner_index] = scores[winner_index] + 1
 
 	await get_tree().create_timer(result_delay).timeout
 
+	# check if someone won the whole match
 	if scores[winner_index] >= wins_to_win_match:
 		_show_match_over(winner_index)
 		return
+
 	_show_ability_pick(pick_subtitle)
 
-func _show_ability_pick(subtitle: String) -> void:
-	state = RoundState.ABILITY_PICK
-	var next_tagger := players[pending_tagger_index]
-	var options := _ability_options_for(next_tagger)
+func _show_ability_pick(subtitle):
+	state = "ability_pick"
+	var next_tagger = players[pending_tagger_index]
+	var options = _ability_options_for(next_tagger)
 
 	if options.is_empty():
 		hud.show_loadout_maxed(_player_label(pending_tagger_index))
@@ -162,128 +165,142 @@ func _show_ability_pick(subtitle: String) -> void:
 		_begin_round()
 		return
 
-	_ability_ids.clear()
+	ability_ids.clear()
 	for option in options:
-		_ability_ids.append(str(option["id"]))
+		ability_ids.append(str(option["id"]))
+
 	hud.show_ability_pick(_player_label(pending_tagger_index), subtitle, options)
 
-func _show_match_over(winner_index: int) -> void:
-	state = RoundState.MATCH_OVER
+func _show_match_over(winner_index):
+	state = "match_over"
 	escape_point.set_active(false)
 	for player in players:
 		player.set_controls_enabled(false)
 	hud.show_match_over(_player_label(winner_index), scores, round_number)
 
-func _restart() -> void:
+func _restart():
 	scores = [0, 0]
 	round_number = 0
 	tagger_index = starting_tagger_index
 	pending_tagger_index = tagger_index
-	state = RoundState.ROUND_OVER
+	state = "round_over"
+
 	for player in players:
 		player.clear_abilities()
+
 	_begin_round()
 
-func _ability_options_for(player: TagPlayer) -> Array:
-	var options: Array = []
+func _ability_options_for(player):
+	var options = []
 	for ability in TaggerAbilities.LIST:
-		var id: String = ability["id"]
-		var current := player.get_ability_level(id)
-		var max_level := int(ability["max_level"])
-		if current >= max_level:
-			continue
+		var id = ability["id"]
+		var current = player.get_ability_level(id)
+		var max_level = int(ability["max_level"])
 
-		var next_level := current + 1
-		options.append({
-			"id": id,
-			"name": ability["name"],
-			"level_label": "NEW" if current == 0 else "Lv " + str(current) + " → " + str(next_level),
-			"description": TaggerAbilities.describe(id, next_level),
-		})
+		if current >= max_level:
+			pass
+		else:
+			var next_level = current + 1
+			var level_label = "NEW"
+			if current != 0:
+				level_label = "Lv " + str(current) + " → " + str(next_level)
+
+			options.append({
+				"id": id,
+				"name": ability["name"],
+				"level_label": level_label,
+				"description": TaggerAbilities.describe(id, next_level),
+			})
 
 	return options
 
-func _choose_ability(ability_id: String) -> void:
-	state = RoundState.ROUND_OVER
-	var next_tagger := players[pending_tagger_index]
+func _choose_ability(ability_id):
+	state = "round_over"
+	var next_tagger = players[pending_tagger_index]
 	next_tagger.grant_ability(ability_id)
-	_ability_ids.clear()
+	ability_ids.clear()
 
 	tagger_index = pending_tagger_index
 	await get_tree().create_timer(1.2).timeout
 	_begin_round()
 
-func _on_runner_escaped() -> void:
-	_end_round(
-		RoundWinner.RUNNER,
-		"ESCAPED!\nThe runner got out. The tagger loses.",
-		"The runner escaped. The tagger loses. Pick a new ability or upgrade."
-	)
+func _on_runner_escaped():
+	_end_round("runner", "ESCAPED!\nThe runner got out. The tagger loses.", "The runner escaped. The tagger loses. Pick a new ability or upgrade.")
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if not key.pressed or key.echo:
-		return
+func _unhandled_key_input(event):
+	if event is InputEventKey:
+		var key = event
+		if key.pressed == false or key.echo == true:
+			return
 
-	if state == RoundState.MATCH_OVER:
-		if key.keycode == KEY_R or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
-			_restart()
-		return
+		if state == "match_over":
+			if key.keycode == KEY_R or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
+				_restart()
+			return
 
-	if state != RoundState.ABILITY_PICK:
-		return
+		if state != "ability_pick":
+			return
 
-	match key.keycode:
-		KEY_1, KEY_KP_1:
-			_choose_ability(_ability_ids[0])
-		KEY_2, KEY_KP_2:
-			_choose_ability(_ability_ids[1])
-		KEY_3, KEY_KP_3:
-			_choose_ability(_ability_ids[2])
+		# pick ability with number keys
+		if key.keycode == KEY_1 or key.keycode == KEY_KP_1:
+			if ability_ids.size() > 0:
+				_choose_ability(ability_ids[0])
+		elif key.keycode == KEY_2 or key.keycode == KEY_KP_2:
+			if ability_ids.size() > 1:
+				_choose_ability(ability_ids[1])
+		elif key.keycode == KEY_3 or key.keycode == KEY_KP_3:
+			if ability_ids.size() > 2:
+				_choose_ability(ability_ids[2])
 
-func _player_label(index: int) -> String:
+func _player_label(index):
 	return "P" + str(index + 1)
 
-func reset_doors_and_levers() -> void:
-	for node in interactables_parent.find_children("*", "Lever", true, false):
+func reset_doors_and_levers():
+	var levers = interactables_parent.find_children("*", "Lever", true, false)
+	for node in levers:
 		node.reset_lever()
 
-func spawn_random_resources() -> void:
+func spawn_random_resources():
+	# clear old gems first
 	for child in active_resources_container.get_children():
 		active_resources_container.remove_child(child)
 		child.queue_free()
 
-	var spots := _resource_spots()
+	var spots = _resource_spots()
 	spots.shuffle()
 
-	for i in range(max_resources):
+	var i = 0
+	while i < max_resources and i < spots.size():
 		_spawn_resource_at(spots[i])
+		i = i + 1
 
-func _spawn_one_resource() -> void:
-	var free_spots := _free_resource_spots()
-	_spawn_resource_at(free_spots.pick_random())
+func _spawn_one_resource():
+	var free_spots = _free_resource_spots()
+	if free_spots.size() > 0:
+		var marker = free_spots.pick_random()
+		_spawn_resource_at(marker)
 
-func _spawn_resource_at(marker: Marker2D) -> void:
-	var scene: PackedScene = resource_scenes.pick_random()
+func _spawn_resource_at(marker):
+	var scene = resource_scenes.pick_random()
 	var item = scene.instantiate()
 	item.global_position = marker.global_position
 	active_resources_container.add_child(item)
 
-func _resource_spots() -> Array[Marker2D]:
-	var spots: Array[Marker2D] = []
+func _resource_spots():
+	var spots = []
 	for child in resource_spawns_parent.get_children():
-		spots.append(child as Marker2D)
+		spots.append(child)
 	return spots
 
-func _free_resource_spots() -> Array[Marker2D]:
-	var free_spots: Array[Marker2D] = []
+func _free_resource_spots():
+	var free_spots = []
 	for marker in _resource_spots():
-		var occupied := false
+		var occupied = false
 		for resource in active_resources_container.get_children():
-			var item := resource as Node2D
+			var item = resource
 			if item.global_position.distance_to(marker.global_position) < 12.0:
 				occupied = true
 				break
-		if not occupied:
+		if occupied == false:
 			free_spots.append(marker)
 	return free_spots
