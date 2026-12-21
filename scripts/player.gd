@@ -5,7 +5,8 @@ enum Role { RUNNER, TAGGER }
 
 const SPEED := 300.0
 const CEILING_SPEED_MULTIPLIER := 0.45
-const CEILING_STICK_FORCE := -90000.0
+const CEILING_STICK_FORCE := -60.0
+const CEILING_SNAP_FORCE := -350.0
 const CEILING_GRACE_TIME := 0.15
 const CLING_WINDOW_TIME := 0.15
 const JUMP_VELOCITY := -400.0
@@ -29,6 +30,7 @@ var hud: GameHUD
 
 var _ceiling_grace: float = 0.0
 var _cling_timer: float = 0.0
+var _snap_frames: int = 0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var meter_bar: TextureProgressBar = $MeterBar
@@ -70,6 +72,7 @@ func _physics_process(delta: float) -> void:
 			sprite.flip_v = true
 			_cling_timer = 0.0
 			_ceiling_grace = 0.0
+			_snap_frames = 3
 
 		if Input.is_action_just_pressed(prefix + "jump"):
 			if is_ceiling_stuck:
@@ -81,7 +84,10 @@ func _physics_process(delta: float) -> void:
 			_try_activate_ult()
 
 	if is_ceiling_stuck:
-		velocity.y = CEILING_STICK_FORCE
+		if _snap_frames > 0:
+			velocity.y = CEILING_SNAP_FORCE
+		else:
+			velocity.y = CEILING_STICK_FORCE
 	elif not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -98,14 +104,18 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	if is_ceiling_stuck and not is_on_ceiling():
+	if _snap_frames > 0:
+		_snap_frames -= 1
+	elif is_ceiling_stuck and not is_on_ceiling():
 		_detach_ceiling()
 
 func _detach_ceiling() -> void:
 	is_ceiling_stuck = false
 	sprite.flip_v = false
+	velocity.y = 0.0
 	_ceiling_grace = 0.0
 	_cling_timer = 0.0
+	_snap_frames = 0
 
 func is_runner() -> bool:
 	return role == Role.RUNNER
