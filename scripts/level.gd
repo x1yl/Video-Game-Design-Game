@@ -26,6 +26,10 @@ extends Node2D
 @export_group("Arena")
 @export var escape_point: EscapePoint
 
+@export_group("Map Spin")
+@export var spin_duration = 6.0
+@export var spin_speed = 120.0
+
 # game states
 var state = "countdown"
 var round_number = 0
@@ -39,7 +43,20 @@ var ability_ids = []
 var scores = [0, 0]
 var resource_respawn_left = 0.0
 
+# map spin stuff
+var spin_time_left = 0.0
+var spin_angle = 0.0
+var spin_pivot = Vector2.ZERO
+
 func _ready():
+	# find the middle of the map so it spins around its own center
+	var terrain = $TileMaps/Terrain
+	var used = terrain.get_used_rect()
+	var tile_size = terrain.tile_set.tile_size
+	var center_x = (used.position.x + used.size.x / 2.0) * tile_size.x
+	var center_y = (used.position.y + used.size.y / 2.0) * tile_size.y
+	spin_pivot = Vector2(center_x, center_y)
+
 	hud = GameHUD.new()
 	_spawn_players()
 	add_child(hud)
@@ -69,6 +86,16 @@ func _process(delta):
 		# if timer runs out runner wins
 		if time_left <= 0.0:
 			_end_round("runner", "TIME UP!\nThe tagger loses.", "The runner survived. You're still the tagger. Pick a new ability or upgrade.")
+
+	# spin the map while the spin timer is running
+	if spin_time_left > 0.0:
+		spin_time_left = spin_time_left - delta
+		if spin_time_left > 0.0:
+			spin_angle = spin_angle + deg_to_rad(spin_speed) * delta
+			_apply_map_rotation()
+		else:
+			# spin is over, put the map back where it was
+			_reset_map_rotation()
 
 func _physics_process(_delta):
 	if state != "active":
@@ -114,6 +141,7 @@ func _begin_round():
 	escape_point.set_active(false)
 	ability_ids.clear()
 
+	_reset_map_rotation()
 	_assign_roles()
 
 func _assign_roles():
@@ -233,6 +261,10 @@ func _unhandled_key_input(event):
 		if key.pressed == false or key.echo == true:
 			return
 
+		# test key: T spins the map
+		if key.keycode == KEY_T:
+			spin_map()
+
 		if state == "match_over":
 			if key.keycode == KEY_R or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
 				_restart()
@@ -254,6 +286,22 @@ func _unhandled_key_input(event):
 
 func _player_label(index):
 	return "P" + str(index + 1)
+
+func spin_map():
+	# only start if it is not already spinning
+	if spin_time_left <= 0.0:
+		spin_time_left = spin_duration
+
+func _apply_map_rotation():
+	# rotate around the map center, not the top left corner
+	rotation = spin_angle
+	position = spin_pivot - spin_pivot.rotated(spin_angle)
+
+func _reset_map_rotation():
+	spin_time_left = 0.0
+	spin_angle = 0.0
+	rotation = 0.0
+	position = Vector2.ZERO
 
 func reset_doors_and_levers():
 	var levers = interactables_parent.find_children("*", "Lever", true, false)

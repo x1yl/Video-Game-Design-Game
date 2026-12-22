@@ -61,6 +61,11 @@ func _physics_process(delta):
 	if is_caught == true:
 		return
 
+	# the map can spin, so do the physics in map space and rotate back at the end
+	var map_angle = global_rotation
+	velocity = velocity.rotated(-map_angle)
+	up_direction = Vector2.UP.rotated(map_angle)
+
 	# ceiling cling timers
 	if is_on_ceiling():
 		ceiling_grace = CEILING_GRACE_TIME
@@ -117,6 +122,8 @@ func _physics_process(delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * delta)
 
+	# rotate back to the real world before moving
+	velocity = velocity.rotated(map_angle)
 	move_and_slide()
 
 	# stop sticking if not touching ceiling
