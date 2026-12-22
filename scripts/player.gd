@@ -119,6 +119,9 @@ func _physics_process(delta):
 
 	move_and_slide()
 
+	# collisions can push really hard while the map spins, keep it sane
+	velocity = velocity.limit_length(1200.0)
+
 	# stop sticking if not touching ceiling
 	if snap_frames > 0:
 		snap_frames = snap_frames - 1

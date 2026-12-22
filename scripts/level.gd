@@ -58,8 +58,8 @@ func _ready():
 	var center_y = (used.position.y + used.size.y / 2.0) * tile_size.y
 	spin_pivot = Vector2(center_x, center_y)
 
-	# everything that spins with the map, the players are NOT in here
-	spin_nodes = [$TileMaps, $Interactables, $SpawnPoints, $Entities, $Border]
+	# everything that spins with the map, players ride along with it
+	spin_nodes = [$TileMaps, $Interactables, $SpawnPoints, $Entities, $Border, $Players]
 
 	hud = GameHUD.new()
 	_spawn_players()
@@ -91,6 +91,7 @@ func _process(delta):
 		if time_left <= 0.0:
 			_end_round("runner", "TIME UP!\nThe tagger loses.", "The runner survived. You're still the tagger. Pick a new ability or upgrade.")
 
+func _update_map_spin(delta):
 	# spin the map while the spin timer is running
 	if spin_time_left > 0.0:
 		spin_time_left = spin_time_left - delta
@@ -100,8 +101,11 @@ func _process(delta):
 		else:
 			# spin is over, put the map back where it was
 			_reset_map_rotation()
+			_put_players_back_on_map()
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	_update_map_spin(delta)
+
 	if state != "active":
 		return
 
@@ -308,6 +312,19 @@ func _reset_map_rotation():
 	for node in spin_nodes:
 		node.rotation = 0.0
 		node.position = Vector2.ZERO
+
+func _put_players_back_on_map():
+	# the spinning map can drop a player under the floor, so fix that
+	var i = 0
+	while i < players.size():
+		var player = players[i]
+		if player.global_position.y > 600.0:
+			var spawn = runner_spawn
+			if i == tagger_index:
+				spawn = tagger_spawn
+			player.global_position = spawn.global_position
+			player.velocity = Vector2.ZERO
+		i = i + 1
 
 func reset_doors_and_levers():
 	var levers = interactables_parent.find_children("*", "Lever", true, false)
