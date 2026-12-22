@@ -53,10 +53,10 @@ func _ready():
 
 func _process(_delta):
 	# while the map is spun around, the old map edges don't line up anymore
-	if level.rotation != 0.0 and limits_are_on == true:
+	if level.spin_time_left > 0.0 and limits_are_on == true:
 		limits_are_on = false
 		_set_camera_limits(false)
-	elif level.rotation == 0.0 and limits_are_on == false:
+	elif level.spin_time_left <= 0.0 and limits_are_on == false:
 		limits_are_on = true
 		_set_camera_limits(true)
 

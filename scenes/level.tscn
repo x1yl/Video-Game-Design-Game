@@ -289,7 +289,7 @@ script = ExtResource("1_2r41h")
 player_scene = ExtResource("1_w7c3h")
 runner_spawn = NodePath("SpawnPoints/RunnerSpawn")
 tagger_spawn = NodePath("SpawnPoints/TaggerSpawn")
-players_container = NodePath("Entities/Players")
+players_container = NodePath("Players")
 resource_scenes = Array[PackedScene]([ExtResource("3_2r41h")])
 resource_spawns_parent = NodePath("SpawnPoints/ResourceSpawns")
 active_resources_container = NodePath("Entities/Resources")
@@ -369,7 +369,7 @@ position = Vector2(2880, 552)
 
 [node name="Entities" type="Node2D" parent="." unique_id=577118420]
 
-[node name="Players" type="Node2D" parent="Entities" unique_id=752896827]
+[node name="Players" type="Node2D" parent="." unique_id=752896827]
 
 [node name="Resources" type="Node2D" parent="Entities" unique_id=1473392310]
 

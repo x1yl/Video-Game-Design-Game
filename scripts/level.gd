@@ -47,6 +47,7 @@ var resource_respawn_left = 0.0
 var spin_time_left = 0.0
 var spin_angle = 0.0
 var spin_pivot = Vector2.ZERO
+var spin_nodes = []
 
 func _ready():
 	# find the middle of the map so it spins around its own center
@@ -56,6 +57,9 @@ func _ready():
 	var center_x = (used.position.x + used.size.x / 2.0) * tile_size.x
 	var center_y = (used.position.y + used.size.y / 2.0) * tile_size.y
 	spin_pivot = Vector2(center_x, center_y)
+
+	# everything that spins with the map, the players are NOT in here
+	spin_nodes = [$TileMaps, $Interactables, $SpawnPoints, $Entities, $Border]
 
 	hud = GameHUD.new()
 	_spawn_players()
@@ -293,15 +297,17 @@ func spin_map():
 		spin_time_left = spin_duration
 
 func _apply_map_rotation():
-	# rotate around the map center, not the top left corner
-	rotation = spin_angle
-	position = spin_pivot - spin_pivot.rotated(spin_angle)
+	# rotate the map around its center, not the top left corner
+	for node in spin_nodes:
+		node.rotation = spin_angle
+		node.position = spin_pivot - spin_pivot.rotated(spin_angle)
 
 func _reset_map_rotation():
 	spin_time_left = 0.0
 	spin_angle = 0.0
-	rotation = 0.0
-	position = Vector2.ZERO
+	for node in spin_nodes:
+		node.rotation = 0.0
+		node.position = Vector2.ZERO
 
 func reset_doors_and_levers():
 	var levers = interactables_parent.find_children("*", "Lever", true, false)
